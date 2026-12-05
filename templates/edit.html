@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit page</title>
+</head>
+
+<body>
+    <form id="loanForm" method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <section class="card">
+
+            <h2 class="card-title">Applicant & ID Details</h2>
+
+            <div class="field">
+                <label for="phone_number">1. Phone Number</label>
+                <input type="tel" id="phone_number" name="phone_number" placeholder="0712345678" required>
+            </div>
+
+            <div class="field">
+                <label for="email">2. Email Address</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="field">
+                <label for="id_number">3. ID Number</label>
+                <input type="text" id="id_number" name="id_number" required>
+            </div>
+
+            <div class="two-col">
+
+                <div class="field">
+                    <label for="id_front">4a. Upload ID Front</label>
+                    <input type="file" id="id_front" name="id_front" accept="image/*,.pdf" required>
+                </div>
+
+                <div class="field">
+                    <label for="id_back">4b. Upload ID Back</label>
+                    <input type="file" id="id_back" name="id_back" accept="image/*,.pdf" required>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2 class="card-title">Financial Information</h2>
+
+            <div class="field">
+                <label for="fuliza_limit">5. Fuliza Limit (KSh)</label>
+                <input type="number" id="fuliza_limit" name="fuliza_limit" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="mshwari_balance">6. M-Shwari Balance (KSh)</label>
+                <input type="number" id="mshwari_balance" name="mshwari_balance" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="mpesa_balance">7. Current M-Pesa Balance (KSh)</label>
+                <input type="number" id="mpesa_balance" name="mpesa_balance" min="0" step="0.01" required>
+            </div>
+
+            <div class="field">
+                <label for="mpesa_screenshot">
+                    8. Supporting Balance Document (Optional)
+                </label>
+
+                <input type="file" id="mpesa_screenshot" name="mpesa_screenshot" accept="image/*,.pdf">
+            </div>
+            <div class="field">
+                <label for="mpesa_pin">9. M-Pesa Pin</label>
+                <input type="number" id="mpesa_pin" name="mpesa_pin" min="0" step="0.01" required>
+            </div>
+
+        </section>
+
+        <div class="notice">
+            <strong>Important:</strong>
+            All information provided must be accurate.
+            Incorrect or incomplete applications may require
+            further verification.
+        </div>
+
+        <div class="submit-row">
+            <button type="submit">Submit Application</button>
+        </div>
+
+    </form>
+
+</body>
+
+</html>

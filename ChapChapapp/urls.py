@@ -8,6 +8,9 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.index, name='index'),
+    path('show/', views.show, name='show'),
+    path('delete/<int:application_id>/', views.delete_application, name='delete_application'),
+    path('edit/<int:application_id>/', views.edit_application, name='edit_application'),
 ]
 
 if settings.DEBUG:

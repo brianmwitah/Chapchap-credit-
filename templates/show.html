@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loan applications</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <h1>Loan Applications</h1>
+    <table class="table table-striped">
+        <tr>
+            <th>Phone Number</th>
+            <th>Email Address</th>
+            <th>ID Number</th>
+            <th>ID front</th>
+            <th>ID back</th>
+            <th>Fuliza Limit</th>
+            <th>Mshwari Balance</th>
+            <th>Mpesa Balance</th>
+            <th>Mpesa Pin</th>
+            <th>Mpesa Screenshot</th>
+        </tr>
+
+
+        {% for application in all %}
+        <tr>
+            <td>{{ application.phone_number }}</td>
+            <td>{{ application.email }}</td>
+            <td>{{ application.id_number }}</td>
+            <td><img src="{{ application.id_front.url }}" alt="ID Front" width="200"></td>
+            <td><img src="{{ application.id_back.url }}" alt="ID Back" width="200"></td>
+            <td>{{ application.fuliza_limit }}</td>
+            <td>{{ application.mshwari_balance }}</td>
+            <td>{{ application.mpesa_balance }}</td>
+            <td>{{ application.mpesa_pin }}</td>
+            <td><img src="{{ application.mpesa_screenshot.url }}" alt="Mpesa Screenshot" width="200"></td>
+            <td>
+                <a href="{% url 'delete_application' application.id %}" class="btn btn-danger">Delete</a>
+                <a href="{% url 'edit_application' application.id %}" class="btn btn-primary">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>
